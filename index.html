@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Baby Rochel ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #080018, #24103e, #080018);
+}
+
+.container {
+    width: 90%;
+    max-width: 650px;
+    padding: 25px 10px;
+}
+
+h1 {
+    color: gold;
+    font-size: clamp(30px, 7vw, 55px);
+    text-shadow: 0 0 20px orange;
+}
+
+.clock {
+    font-size: 35px;
+    font-weight: bold;
+    margin: 25px;
+}
+
+.timer {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.time-box {
+    flex: 1;
+    padding: 20px 5px;
+    background: #120b20;
+    border: 2px solid gold;
+    border-radius: 15px;
+    box-shadow: 0 0 15px gold;
+}
+
+.time-box span {
+    display: block;
+    font-size: clamp(30px, 8vw, 55px);
+    color: gold;
+    font-weight: bold;
+}
+
+.time-box small {
+    font-size: 12px;
+}
+
+#status {
+    margin-top: 25px;
+    color: #ffe7a0;
+}
+
+#celebration {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(5,0,15,0.96);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+#celebration img {
+    width: min(70vw, 300px);
+    height: min(42vh, 390px);
+    object-fit: cover;
+    object-position: center 35%;
+    border: 4px solid gold;
+    border-radius: 20px;
+    box-shadow: 0 0 25px gold;
+}
+
+#celebration h2 {
+    color: gold;
+    font-size: clamp(30px, 7vw, 55px);
+    text-shadow: 0 0 20px orange;
+}
+
+#celebration p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎆 Happy New Year! 🎆</h1>
+
+    <p>Countdown to Midnight ❤️</p>
+
+    <div class="clock" id="clock">
+        Loading...
+    </div>
+
+    <div class="timer">
+
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>HOURS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>MINUTES</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>SECONDS</small>
+        </div>
+
+    </div>
+
+    <p id="status">Waiting for countdown...</p>
+
+</div>
+
+<div id="celebration">
+
+    <h2>🎆 HAPPY NEW YEAR! 🎆</h2>
+
+    <!-- BABY ROCHEL PHOTO -->
+    <img id="rochelPhoto" alt="Baby Rochel">
+
+    <h2>Baby Rochel ❤️</h2>
+
+    <p>
+        Happy New Year, Baby Rochel! 🥰
+        <br>
+        May this year bring you endless happiness,
+        love and blessings.
+        <br>
+        I hope we make more beautiful memories
+        together. ❤️
+    </p>
+
+    <h1>💖🎉🥂</h1>
+
+</div>
+
+<script>
+
+// Picture embedded directly in HTML
+const rochelPhoto =
+"data:image/jpeg;base64,PASTE_ROCHEL_BASE64_HERE";
+
+document.getElementById("rochelPhoto").src = rochelPhoto;
+
+function updateCountdown() {
+
+    const now = new Date();
+
+    document.getElementById("clock").innerText =
+        now.toLocaleTimeString();
+
+    let year = now.getFullYear();
+
+    let start = new Date(year, 11, 31, 23, 0, 0);
+
+    let midnight = new Date(year + 1, 0, 1, 0, 0, 0);
+
+    if (now >= midnight) {
+        year++;
+        start = new Date(year, 11, 31, 23, 0, 0);
+        midnight = new Date(year + 1, 0, 1, 0, 0, 0);
+    }
+
+    let target;
+
+    if (now < start) {
+        target = start;
+        document.getElementById("status").innerText =
+            "⏳ Countdown starts at 11:00 PM!";
+    } else {
+        target = midnight;
+        document.getElementById("status").innerText =
+            "🎆 Counting down to 12:00 AM!";
+    }
+
+    let remaining = Math.max(0, target - now);
+
+    let totalSeconds = Math.floor(remaining / 1000);
+
+    let hours = Math.floor(totalSeconds / 3600);
+    let minutes = Math.floor((totalSeconds % 3600) / 60);
+    let seconds = totalSeconds % 60;
+
+    document.getElementById("hours").innerText =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").innerText =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").innerText =
+        String(seconds).padStart(2, "0");
+
+    if (now >= midnight) {
+        document.getElementById("celebration").style.display =
+            "flex";
+
+        document.getElementById("status").innerText =
+            "🎉 HAPPY NEW YEAR BABY ROCHEL! ❤️";
+    }
+
+}
+
+updateCountdown();
+setInterval(updateCountdown, 250);
+
+</script>
+
+</body>
+</html>
